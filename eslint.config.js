@@ -4,8 +4,9 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+import { defineConfig } from "eslint/config";
 
-export default tseslint.config(
+export default defineConfig(
   {
     ignores: [
       "dist/**",
@@ -15,10 +16,12 @@ export default tseslint.config(
       "test-results/**",
     ],
   },
+
   eslint.configs.recommended,
-  ...tseslint.configs.recommended,
+
   {
     files: ["**/*.{ts,tsx}"],
+    extends: [...tseslint.configs.recommended],
     languageOptions: {
       globals: globals.browser,
     },
@@ -31,6 +34,7 @@ export default tseslint.config(
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },
+
   {
     files: ["**/*.{test,spec}.{ts,tsx}", "src/test/**/*.ts"],
     languageOptions: {
@@ -40,5 +44,6 @@ export default tseslint.config(
       },
     },
   },
+
   eslintConfigPrettier,
 );

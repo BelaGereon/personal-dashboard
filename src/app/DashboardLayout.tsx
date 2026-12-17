@@ -39,7 +39,7 @@ interface NavigationContentProps {
   onNavigate?: () => void;
 }
 
-function NavigationContent({ onNavigate }: NavigationContentProps) {
+function NavigationContent({ onNavigate }: Readonly<NavigationContentProps>) {
   const location = useLocation();
 
   return (
