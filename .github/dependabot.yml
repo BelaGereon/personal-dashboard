@@ -1,16 +1,101 @@
 version: 2
+
 updates:
+  # npm dependencies
   - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: weekly
-    groups:
-      production-dependencies:
-        dependency-type: production
-      development-dependencies:
-        dependency-type: development
+      day: monday
+      time: "08:00"
+      timezone: "Europe/Berlin"
 
+    open-pull-requests-limit: 8
+
+    groups:
+      # React and routing
+      react-ecosystem:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "react-router*"
+          - "@types/react*"
+        update-types:
+          - minor
+          - patch
+
+      # Material UI
+      mui-ecosystem:
+        patterns:
+          - "@mui/*"
+          - "@emotion/*"
+        update-types:
+          - minor
+          - patch
+
+      # TypeScript and ESLint
+      typescript-eslint:
+        patterns:
+          - "typescript"
+          - "typescript-eslint"
+          - "@typescript-eslint/*"
+          - "@eslint/*"
+          - "eslint*"
+          - "prettier*"
+        update-types:
+          - minor
+          - patch
+
+      # Testing
+      testing:
+        patterns:
+          - "vitest*"
+          - "@vitest/*"
+          - "playwright*"
+          - "@playwright/*"
+          - "@testing-library/*"
+        update-types:
+          - minor
+          - patch
+
+      # Remaining development dependencies
+      other-development:
+        dependency-type: development
+        exclude-patterns:
+          - "react"
+          - "react-dom"
+          - "react-router*"
+          - "@types/react*"
+          - "@mui/*"
+          - "@emotion/*"
+          - "typescript"
+          - "typescript-eslint"
+          - "@typescript-eslint/*"
+          - "@eslint/*"
+          - "eslint*"
+          - "prettier*"
+          - "vitest*"
+          - "@vitest/*"
+          - "playwright*"
+          - "@playwright/*"
+          - "@testing-library/*"
+        update-types:
+          - minor
+          - patch
+
+      # Remaining production dependencies
+      other-production:
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+
+  # GitHub Actions
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 3
