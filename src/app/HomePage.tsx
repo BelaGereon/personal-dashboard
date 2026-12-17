@@ -4,192 +4,181 @@ import {
   LockRounded,
   WidgetsRounded,
 } from "@mui/icons-material";
-import {
-  Box,
-  Card,
-  CardActionArea,
-  CardContent,
-  Chip,
-  Grid,
-  Stack,
-  Typography,
-} from "@mui/material";
+import type { CSSProperties } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { toolRegistry } from "./toolRegistry";
 
+const cardStyle: CSSProperties = {
+  height: "100%",
+  padding: 20,
+  border: "1px solid rgba(255,255,255,0.1)",
+  borderRadius: 12,
+  background: "rgba(255,255,255,0.025)",
+};
+
+const mutedStyle: CSSProperties = { margin: 0, color: "#a9b3c5", fontSize: 14 };
+
 export function HomePage() {
   return (
-    <Stack spacing={4}>
-      <Box>
-        <Typography
-          variant="overline"
-          color="primary.main"
-          sx={{ letterSpacing: "0.16em", fontWeight: 700 }}
-        >
-          YOUR PRIVATE WORKSPACE
-        </Typography>
-        <Typography
-          component="h1"
-          variant="h3"
-          sx={{ mt: 1, maxWidth: 760, fontSize: { xs: 32, md: 44 } }}
-        >
-          Your personal space.
-          <Box component="span" sx={{ color: "primary.main" }}>
-            {" "}
-            Your rules.
-          </Box>
-        </Typography>
-        <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: 660 }}>
-          A focused home for the small tools that make everyday life easier. Start with
-          one useful module, then grow the workspace at your own pace.
-        </Typography>
-      </Box>
-
-      <Grid container spacing={2}>
-        <Grid size={{ xs: 12, sm: 4 }}>
-          <Card sx={{ height: "100%" }}>
-            <CardContent sx={{ p: 2.5 }}>
-              <WidgetsRounded color="primary" />
-              <Typography variant="h4" sx={{ mt: 2 }}>
-                {toolRegistry.length.toString().padStart(2, "0")}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Registered tools
-              </Typography>
-            </CardContent>
-          </Card>
-        </Grid>
-        <Grid size={{ xs: 12, sm: 4 }}>
-          <Card sx={{ height: "100%" }}>
-            <CardContent sx={{ p: 2.5 }}>
-              <LockRounded color="primary" />
-              <Typography variant="h6" sx={{ mt: 2 }}>
-                Local first
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                No account or hosted database required
-              </Typography>
-            </CardContent>
-          </Card>
-        </Grid>
-        <Grid size={{ xs: 12, sm: 4 }}>
-          <Card sx={{ height: "100%" }}>
-            <CardContent sx={{ p: 2.5 }}>
-              <BoltRounded color="secondary" />
-              <Typography variant="h6" sx={{ mt: 2 }}>
-                Modular
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Each tool owns its own domain and functionality
-              </Typography>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
-
-      <Box>
-        <Stack
-          direction="row"
-          sx={{
-            mb: 2,
-            alignItems: "center",
-            justifyContent: "space-between",
+    <main style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+      <section>
+        <div
+          style={{
+            letterSpacing: "0.16em",
+            fontWeight: 700,
+            color: "#62f5d0",
+            fontSize: 12,
           }}
         >
-          <Box>
-            <Typography variant="h5">Your tools</Typography>
-            <Typography color="text.secondary" variant="body2" sx={{ mt: 0.5 }}>
-              Independent modules inside one workspace.
-            </Typography>
-          </Box>
-          <Chip label="FOUNDATION" size="small" variant="outlined" color="primary" />
-        </Stack>
+          YOUR PRIVATE WORKSPACE
+        </div>
+        <h1
+          style={{
+            margin: "8px 0 0",
+            maxWidth: 760,
+            fontSize: "clamp(32px, 5vw, 44px)",
+          }}
+        >
+          Your personal space. <span style={{ color: "#62f5d0" }}>Your rules.</span>
+        </h1>
+        <p style={{ ...mutedStyle, marginTop: 12, maxWidth: 660 }}>
+          A focused home for the small tools that make everyday life easier. Start with
+          one useful module, then grow the workspace at your own pace.
+        </p>
+      </section>
 
-        <Grid container spacing={2}>
+      <section
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+          gap: 16,
+        }}
+      >
+        <article style={cardStyle}>
+          <WidgetsRounded color="primary" />
+          <div style={{ marginTop: 16, fontSize: 32, fontWeight: 700 }}>
+            {toolRegistry.length.toString().padStart(2, "0")}
+          </div>
+          <div style={mutedStyle}>Registered tools</div>
+        </article>
+        <article style={cardStyle}>
+          <LockRounded color="primary" />
+          <div style={{ marginTop: 16, fontSize: 20, fontWeight: 700 }}>
+            Local first
+          </div>
+          <div style={mutedStyle}>No account or hosted database required</div>
+        </article>
+        <article style={cardStyle}>
+          <BoltRounded color="secondary" />
+          <div style={{ marginTop: 16, fontSize: 20, fontWeight: 700 }}>Modular</div>
+          <div style={mutedStyle}>Each tool owns its own domain and functionality</div>
+        </article>
+      </section>
+
+      <section>
+        <header
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
+            marginBottom: 16,
+          }}
+        >
+          <div>
+            <h2 style={{ margin: 0, fontSize: 24 }}>Your tools</h2>
+            <p style={{ ...mutedStyle, marginTop: 4 }}>
+              Independent modules inside one workspace.
+            </p>
+          </div>
+          <span
+            style={{
+              border: "1px solid #62f5d0",
+              borderRadius: 16,
+              padding: "4px 10px",
+              color: "#62f5d0",
+              fontSize: 12,
+            }}
+          >
+            FOUNDATION
+          </span>
+        </header>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: 16,
+          }}
+        >
           {toolRegistry.map((tool) => {
             const Icon = tool.icon;
             return (
-              <Grid key={tool.id} size={{ xs: 12, md: 6, xl: 4 }}>
-                <Card sx={{ height: "100%" }}>
-                  <CardActionArea
-                    component={RouterLink}
-                    to={tool.path}
-                    sx={{ height: "100%", p: 0.5 }}
+              <RouterLink
+                key={tool.id}
+                to={tool.path}
+                style={{ ...cardStyle, color: "inherit", textDecoration: "none" }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <div
+                    style={{
+                      display: "grid",
+                      placeItems: "center",
+                      width: 44,
+                      height: 44,
+                      borderRadius: 10,
+                      color: "#62f5d0",
+                      background: "rgba(98,245,208,0.10)",
+                      boxShadow: "0 0 24px rgba(98,245,208,0.10)",
+                    }}
                   >
-                    <CardContent sx={{ p: 2.5 }}>
-                      <Stack
-                        direction="row"
-                        spacing={1.5}
-                        sx={{ alignItems: "center" }}
-                      >
-                        <Box
-                          sx={{
-                            display: "grid",
-                            placeItems: "center",
-                            width: 44,
-                            height: 44,
-                            borderRadius: 2.5,
-                            color: "primary.main",
-                            bgcolor: "rgba(98,245,208,0.10)",
-                            boxShadow: "0 0 24px rgba(98,245,208,0.10)",
-                          }}
-                        >
-                          <Icon />
-                        </Box>
-                        <Box sx={{ flex: 1 }}>
-                          <Typography sx={{ fontWeight: 700 }}>{tool.name}</Typography>
-                          <Typography variant="caption" color="success.main">
-                            {tool.status === "available"
-                              ? "FOUNDATION READY"
-                              : "PLANNED"}
-                          </Typography>
-                        </Box>
-                        <ArrowForwardRounded color="action" />
-                      </Stack>
-                      <Typography
-                        color="text.secondary"
-                        variant="body2"
-                        sx={{ mt: 2, minHeight: 42 }}
-                      >
-                        {tool.description}
-                      </Typography>
-                      <Stack
-                        direction="row"
-                        spacing={0.75}
-                        sx={{
-                          mt: 2,
-                          color: "primary.main",
-                          alignItems: "center",
-                        }}
-                      >
-                        <Typography variant="button">Open tool</Typography>
-                        <ArrowForwardRounded fontSize="small" />
-                      </Stack>
-                    </CardContent>
-                  </CardActionArea>
-                </Card>
-              </Grid>
+                    <Icon />
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontWeight: 700 }}>{tool.name}</div>
+                    <div style={{ fontSize: 12, color: "#62f5d0" }}>
+                      {tool.status === "available" ? "FOUNDATION READY" : "PLANNED"}
+                    </div>
+                  </div>
+                  <ArrowForwardRounded color="action" />
+                </div>
+                <p style={{ ...mutedStyle, marginTop: 16, minHeight: 42 }}>
+                  {tool.description}
+                </p>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    color: "#62f5d0",
+                    fontWeight: 700,
+                  }}
+                >
+                  Open tool
+                  <ArrowForwardRounded fontSize="small" />
+                </div>
+              </RouterLink>
             );
           })}
-        </Grid>
-      </Box>
+        </div>
+      </section>
 
-      <Box
-        sx={{
+      <aside
+        style={{
           border: "1px solid rgba(167,139,250,0.2)",
-          borderRadius: 3,
-          p: { xs: 2.5, md: 3 },
+          borderRadius: 12,
+          padding: 24,
           background:
             "linear-gradient(115deg, rgba(167,139,250,0.07), rgba(98,245,208,0.035))",
         }}
       >
-        <Typography variant="h6">Built to grow with you</Typography>
-        <Typography color="text.secondary" variant="body2" sx={{ mt: 0.75 }}>
+        <h2 style={{ margin: 0, fontSize: 20 }}>Built to grow with you</h2>
+        <p style={{ ...mutedStyle, marginTop: 8 }}>
           New tools are added through a registry. Shared platform services stay separate
           from feature-specific business logic, so one module can evolve without
           coupling the others to it.
-        </Typography>
-      </Box>
-    </Stack>
+        </p>
+      </aside>
+    </main>
   );
 }

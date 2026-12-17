@@ -61,7 +61,10 @@ function NavigationContent({ onNavigate }: Readonly<NavigationContentProps>) {
         </Box>
         <Box>
           <Typography sx={{ fontWeight: 750, letterSpacing: "-0.025em" }}>
-            PERSONAL<span style={{ color: "#62F5D0" }}>OS</span>
+            PERSONAL
+            <Box component="span" sx={{ color: "#62F5D0" }}>
+              OS
+            </Box>
           </Typography>
           <Typography variant="caption" color="text.secondary">
             PRIVATE WORKSPACE
@@ -173,7 +176,10 @@ export function DashboardLayout() {
             <MenuRoundedIcon />
           </IconButton>
           <Typography sx={{ fontWeight: 750 }}>
-            PERSONAL<span style={{ color: "#62F5D0" }}>OS</span>
+            PERSONAL
+            <Box component="span" sx={{ color: "#62F5D0" }}>
+              OS
+            </Box>
           </Typography>
         </Toolbar>
       </AppBar>
