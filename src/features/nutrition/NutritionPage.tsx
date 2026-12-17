@@ -47,7 +47,11 @@ export default function NutritionPage() {
       <Card>
         <CardContent sx={{ p: { xs: 2.5, md: 3.5 } }}>
           <Stack spacing={1.5}>
-            <Typography variant="overline" color="primary.main" fontWeight={700}>
+            <Typography
+              variant="overline"
+              color="primary.main"
+              sx={{ fontWeight: 700 }}
+            >
               CURRENT MILESTONE
             </Typography>
             <Typography variant="h5">The module boundary is in place</Typography>
@@ -86,7 +90,7 @@ export default function NutritionPage() {
                     <Icon />
                   </Box>
                   <Box>
-                    <Typography fontWeight={700}>{step.title}</Typography>
+                    <Typography sx={{ fontWeight: 700 }}>{step.title}</Typography>
                     <Typography color="text.secondary" variant="body2" sx={{ mt: 0.5 }}>
                       {step.description}
                     </Typography>

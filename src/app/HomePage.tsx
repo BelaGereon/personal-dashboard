@@ -90,9 +90,11 @@ export function HomePage() {
       <Box>
         <Stack
           direction="row"
-          alignItems="center"
-          justifyContent="space-between"
-          sx={{ mb: 2 }}
+          sx={{
+            mb: 2,
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
         >
           <Box>
             <Typography variant="h5">Your tools</Typography>
@@ -115,7 +117,11 @@ export function HomePage() {
                     sx={{ height: "100%", p: 0.5 }}
                   >
                     <CardContent sx={{ p: 2.5 }}>
-                      <Stack direction="row" alignItems="center" spacing={1.5}>
+                      <Stack
+                        direction="row"
+                        spacing={1.5}
+                        sx={{ alignItems: "center" }}
+                      >
                         <Box
                           sx={{
                             display: "grid",
@@ -131,7 +137,7 @@ export function HomePage() {
                           <Icon />
                         </Box>
                         <Box sx={{ flex: 1 }}>
-                          <Typography fontWeight={700}>{tool.name}</Typography>
+                          <Typography sx={{ fontWeight: 700 }}>{tool.name}</Typography>
                           <Typography variant="caption" color="success.main">
                             {tool.status === "available"
                               ? "FOUNDATION READY"
@@ -149,9 +155,12 @@ export function HomePage() {
                       </Typography>
                       <Stack
                         direction="row"
-                        alignItems="center"
                         spacing={0.75}
-                        sx={{ mt: 2, color: "primary.main" }}
+                        sx={{
+                          mt: 2,
+                          color: "primary.main",
+                          alignItems: "center",
+                        }}
                       >
                         <Typography variant="button">Open tool</Typography>
                         <ArrowForwardRounded fontSize="small" />

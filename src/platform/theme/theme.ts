@@ -102,10 +102,12 @@ export const appTheme = createTheme({
     },
     MuiButton: {
       styleOverrides: {
-        containedPrimary: {
-          boxShadow: "0 0 18px rgba(98,245,208,0.16)",
-          "&:hover": {
-            boxShadow: "0 0 24px rgba(98,245,208,0.24)",
+        root: {
+          "&.MuiButton-containedPrimary": {
+            boxShadow: "0 0 18px rgba(98,245,208,0.16)",
+            "&:hover": {
+              boxShadow: "0 0 24px rgba(98,245,208,0.24)",
+            },
           },
         },
       },

@@ -60,7 +60,7 @@ function NavigationContent({ onNavigate }: Readonly<NavigationContentProps>) {
           <AutoAwesomeRoundedIcon fontSize="small" />
         </Box>
         <Box>
-          <Typography fontWeight={750} letterSpacing="-0.025em">
+          <Typography sx={{ fontWeight: 750, letterSpacing: "-0.025em" }}>
             PERSONAL<span style={{ color: "#62F5D0" }}>OS</span>
           </Typography>
           <Typography variant="caption" color="text.secondary">
@@ -130,7 +130,7 @@ function NavigationContent({ onNavigate }: Readonly<NavigationContentProps>) {
             p: 2,
           }}
         >
-          <Typography variant="caption" color="primary.main" fontWeight={700}>
+          <Typography variant="caption" color="primary.main" sx={{ fontWeight: 700 }}>
             LOCAL FIRST
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -172,7 +172,7 @@ export function DashboardLayout() {
           >
             <MenuRoundedIcon />
           </IconButton>
-          <Typography fontWeight={750}>
+          <Typography sx={{ fontWeight: 750 }}>
             PERSONAL<span style={{ color: "#62F5D0" }}>OS</span>
           </Typography>
         </Toolbar>
