@@ -1,0 +1,40 @@
+name: Feature or idea
+description: Propose a small, testable feature or improvement.
+title: "[Feature]: "
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What user problem or opportunity does this address?
+      placeholder: I want to ... because ...
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the observable result, not an implementation prescription.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Add a short checklist of conditions that make this complete.
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Platform
+        - Nutrition
+        - Tooling / CI
+        - Documentation
+        - Other
+    validations:
+      required: true
