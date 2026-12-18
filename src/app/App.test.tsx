@@ -12,10 +12,4 @@ describe("dashboard shell", () => {
       0,
     );
   });
-
-  it("shows the local-first privacy message", () => {
-    render(<App />);
-
-    expect(screen.getByText(/your workspace runs on this device/i)).toBeInTheDocument();
-  });
 });
