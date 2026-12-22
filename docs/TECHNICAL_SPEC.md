@@ -48,7 +48,6 @@ Avoid a generic plugin framework, event bus, dependency injection container, or 
 | Browser tests        | Playwright                                    | Validate actual browser navigation and critical flows |
 | Static checks        | TypeScript + ESLint                           | Type errors and maintainability issues                |
 | Formatting           | Prettier                                      | Consistent formatting without style debates           |
-| Code quality         | SonarQube Cloud or Server (optional)          | Maintainability/security findings and quality gate    |
 | CI/CD                | GitHub Actions                                | Repeatable validation and tagged release packaging    |
 
 Use the Node 26 LTS line in local development and CI. The `.nvmrc` file and Actions workflow establish the same runtime.
@@ -118,7 +117,6 @@ Do not chase a high coverage percentage by testing implementation details. Cover
 - TypeScript strict mode is enabled, including unused symbols and unchecked indexed access.
 - `npm audit --audit-level=high` checks the resolved dependency tree in CI.
 - Dependabot checks npm packages and GitHub Actions weekly.
-- SonarQube is optional until the project is imported and credentials are configured. Configure the quality gate explicitly; avoid failing the base pipeline due to missing optional credentials.
 
 ## 9. CI/CD
 
