@@ -1,19 +1,6 @@
-import { getBMI, getBMR, type UserMeasurements } from "./formulae";
+import { getFormattedBMR } from "./bmr";
 
 describe("Formulae - ", () => {
-  const userMeasurements: UserMeasurements = {
-    heightInCm: 180,
-    weightInKg: 80,
-  };
-
-  describe("BMI - Body Mass Index - ", () => {
-    it("should calculate the BMI correctly", () => {
-      const result = getBMI(userMeasurements.heightInCm, userMeasurements.weightInKg);
-
-      expect(result).toEqual(24.69);
-    });
-  });
-
   describe("BMR - Basal Metabolic Rate - ", () => {
     it.each([
       {
@@ -67,7 +54,7 @@ describe("Formulae - ", () => {
     ] as const)(
       "should correctly calculate BMR for $description",
       ({ gender, age, height, weight, expected }) => {
-        const result = getBMR({ gender, age, height, weight });
+        const result = getFormattedBMR({ gender, age, height, weight });
 
         expect(result).toBeCloseTo(expected, 2);
       },
