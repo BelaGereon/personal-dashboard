@@ -20,23 +20,6 @@ After the first successful workflow run, configure a ruleset or branch protectio
 
 Keep `main` in a releasable state. Use short-lived branches linked to issues.
 
-## SonarQube configuration
-
-The Sonar workflow is disabled until explicitly enabled. After creating/importing the project in SonarQube Cloud or SonarQube Server, add:
-
-**Repository secret**
-
-- `SONAR_TOKEN`: analysis token.
-
-**Repository variables**
-
-- `SONAR_ENABLED`: set to `true` to enable the job.
-- `SONAR_PROJECT_KEY`: the exact project key shown by SonarQube.
-- `SONAR_ORGANIZATION`: required for SonarQube Cloud; leave unset for a self-hosted Server unless your setup requires it.
-- `SONAR_HOST_URL`: set for a self-hosted Server; for SonarQube Cloud, use its documented default or configure the Cloud URL explicitly.
-
-The scan imports LCOV coverage from Vitest and waits for the quality gate. Choose a gate that emphasizes new-code reliability, maintainability, and security rather than trying to make every historic metric perfect on day one. Check current plan and licensing requirements before using a hosted service with a private repository.
-
 ## Release and local use
 
 Create a version tag after merging a validated change:

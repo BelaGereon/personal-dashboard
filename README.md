@@ -12,7 +12,6 @@ A private, local-first web application that hosts independent personal tools. Th
 - Playwright for browser-level smoke tests
 - ESLint + Prettier + Husky/lint-staged
 - GitHub Actions for CI and tagged release packaging
-- SonarQube Cloud/Server integration (optional until configured)
 
 ## Prerequisites
 
@@ -81,7 +80,7 @@ See [`docs/TECHNICAL_SPEC.md`](docs/TECHNICAL_SPEC.md). Each tool lives under `s
 
 ## CI and release workflow
 
-See [`docs/CI_CD.md`](docs/CI_CD.md) for first-push steps, branch protection, SonarQube variables/secrets, and release instructions.
+See [`docs/CI_CD.md`](docs/CI_CD.md) for first-push steps, branch protection and release instructions.
 
 - Pull requests and pushes to `main` run formatting, lint, type-checking, unit/component tests with coverage, Playwright smoke tests, and a production build.
 - Successful CI uploads the static `dist/` folder as a short-lived workflow artifact.
